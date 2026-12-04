@@ -162,15 +162,19 @@ window.onload = function () {
         chat_input.focus();
       };
 
-      chat_input.onkeyup = function () {
-        if (chat_input.value.length > 0) {
-          chat_input_send.removeAttribute("disabled");
-          chat_input_send.classList.add("enabled");
-          chat_input_send.onclick = sendMessage;
-        } else {
+      // Use "input" instead of "keyup": pasting from the context menu or a
+      // mobile long-press fires no key event, so the send button stayed disabled.
+      var updateSendButton = function () {
+        var hasText = chat_input.value.length > 0;
+        if (!hasText) {
+          chat_input_send.setAttribute("disabled", true);
           chat_input_send.classList.remove("enabled");
+          return;
         }
+        chat_input_send.removeAttribute("disabled");
+        chat_input_send.classList.add("enabled");
       };
+      chat_input_send.onclick = sendMessage;
 
       // Kirim chat saat tekan Enter (tanpa Shift)
       // Shift+Enter untuk baris baru
@@ -187,6 +191,7 @@ window.onload = function () {
 
       // Auto-resize textarea saat mengetik
       chat_input.oninput = function () {
+        updateSendButton();
         this.style.height = "auto";
         this.style.height = Math.min(this.scrollHeight, 250) + "px";
       };
