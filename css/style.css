@@ -369,6 +369,13 @@ body {
   color: #fff;
 }
 
+/* Bubbles use the same blue/white as the global selection, so selected
+   text was invisible there. Use the title yellow for contrast instead. */
+.message_inner_container ::selection {
+  background-color: rgb(255, 204, 2);
+  color: #1d3354;
+}
+
 /* width */
 ::-webkit-scrollbar {
   width: 6px;

@@ -325,9 +325,10 @@ window.onload = function () {
           time: getCurrentTime(),
           index: index,
         });
-
-        // Setelah mengirim pesan, refresh chat
-        parent.refresh_chat();
+        // No refresh_chat() here: the db.ref("chats/").on("value") listener is
+        // already live and re-renders on its own. Calling it again stacked one
+        // more listener per sent message, re-rendering the bubbles many times
+        // and wiping any text the user was selecting.
       } catch (err) {
         // Menangani error jika terjadi kesalahan
         alert("Terjadi kesalahan: " + err.message);
